@@ -17,14 +17,13 @@ function check(name: string, actual: unknown, expected: unknown) {
 
 console.log("known destinations");
 check("studio", afterLogin("studio"), "/studio");
-check("jayc", afterLogin("jayc"), "/jayc");
 check("overlay", afterLogin("overlay"), "/overlay");
 
 console.log("\nanything else finds nothing, so the caller uses the dashboard");
 for (const bad of [
   "//evil.example", "/\\evil.example", "https://evil.example", "http:evil.example",
   "%2F%2Fevil.example", "/studio", "studio/../../evil", "studio?x=1", " studio", "STUDIO",
-  "javascript:alert(1)", "constructor", "__proto__", "toString", "hasOwnProperty",
+  "javascript:alert(1)", "jayc", "constructor", "__proto__", "toString", "hasOwnProperty",
   "", null, undefined,
 ]) {
   check(JSON.stringify(bad), afterLogin(bad as any), null);

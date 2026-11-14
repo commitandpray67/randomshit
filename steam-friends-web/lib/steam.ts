@@ -23,7 +23,6 @@ const API_BASE = "https://api.steampowered.com";
  * object literal, so names like `constructor` find nothing.
  */
 const AFTER_LOGIN = new Map<string, string>([
-  ["jayc", "/jayc"],
   ["studio", "/studio"],
   ["overlay", "/overlay"],
 ]);

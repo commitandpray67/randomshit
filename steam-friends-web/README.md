@@ -79,7 +79,7 @@ table to see who sits there, drag names between tables (or pick a table from
 the menu next to each name), add/remove guests, undo, search, print table
 lists and download an Excel copy.
 
-- Page: `public/toy/index.html` (static, like `/jayc`); API: `app/api/toy/*`;
+- Page: `public/toy/index.html` (static); API: `app/api/toy/*`;
   helpers: `lib/toy.ts`.
 - Set `TOY_PASSWORD` in Vercel. Unset, the planner stays locked for everyone.
   Changing it signs everyone out.
@@ -131,7 +131,7 @@ take the studio back. It's ignored on the studio host itself, so copying every
 variable across doesn't make that host redirect to itself.
 
 Signing in on the studio host sends you back to the studio rather than the
-dashboard: `/api/auth/steam?to=` takes a name — `studio`, `jayc` or `overlay`,
+dashboard: `/api/auth/steam?to=` takes a name — `studio` or `overlay`,
 nothing else — and remembers it in a short-lived cookie, so it can't be turned
 into an open redirect and Steam's signed return URL never changes.
 

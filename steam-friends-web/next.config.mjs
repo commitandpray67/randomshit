@@ -62,13 +62,11 @@ const nextConfig = {
     ];
   },
 
-  // The game is a static file in public/jayc/. Next serves public files at
-  // their literal path and does not do directory indexes, so /jayc alone
-  // would 404 without this.
+  // The wedding seating planner is a static page (public/toy/). Next serves
+  // public files at their literal path and does not do directory indexes, so
+  // /toy alone would 404 without this.
   async rewrites() {
     return [
-      { source: "/jayc", destination: "/jayc/index.html" },
-      // The wedding seating planner is a static page too (public/toy/).
       { source: "/toy", destination: "/toy/index.html" },
     ];
   },

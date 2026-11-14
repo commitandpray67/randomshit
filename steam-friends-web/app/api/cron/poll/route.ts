@@ -18,9 +18,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  // Only people who actually use the tracker. Signing in purely to post a
-  // JayC leaderboard score leaves tracker_opt_in false, and we have no
-  // business spending Steam API calls on them.
+  // Only people who actually use the tracker. Accounts created purely for the
+  // old game leaderboard have tracker_opt_in false, and we have no business
+  // spending Steam API calls on them.
   const users = await sql`SELECT steam_id FROM users WHERE tracker_opt_in`;
   const summary: Record<string, unknown>[] = [];
 

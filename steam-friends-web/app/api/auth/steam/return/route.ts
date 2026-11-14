@@ -38,16 +38,11 @@ export async function GET(req: NextRequest) {
     // Non-fatal, we can still log the user in without their display name.
   }
 
-  // Someone arriving from the game only wants a leaderboard identity, so their
-  // new row opts out of the daily Steam poll. On conflict the column is left
-  // alone: an existing tracker user signing in via the game keeps tracking, and
-  // syncUser() opts a game player in the moment they use the dashboard.
   const after = req.cookies.get("sfw_after")?.value;
-  const fromGame = after === "jayc";
 
   await sql`
-    INSERT INTO users (steam_id, display_name, avatar, tracker_opt_in)
-    VALUES (${steamId}, ${displayName}, ${avatar}, ${!fromGame})
+    INSERT INTO users (steam_id, display_name, avatar)
+    VALUES (${steamId}, ${displayName}, ${avatar})
     ON CONFLICT (steam_id) DO UPDATE SET
       display_name = COALESCE(EXCLUDED.display_name, users.display_name),
       avatar = COALESCE(EXCLUDED.avatar, users.avatar)
