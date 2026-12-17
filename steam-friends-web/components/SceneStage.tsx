@@ -62,6 +62,22 @@ export default function SceneStage({
   const written = useRef(new Map<number, Motion>());
   const shape = useRef(shapeOf(initialElements));
 
+  /**
+   * Where each element was when its node first appeared, rendered into its
+   * style so the server-sent HTML is already laid out (see ElementBox's
+   * `placed`). Frozen per node: a value that never changes between renders is
+   * one React never rewrites, so the frame loop stays the only thing moving it.
+   */
+  const placedAt = useRef(new Map<number, Motion>());
+  const placedFor = (el: RElement): Motion => {
+    let m = placedAt.current.get(el.id);
+    if (!m) {
+      m = motionOf(el);
+      placedAt.current.set(el.id, m);
+    }
+    return m;
+  };
+
   // Seed the buffer during render rather than in an effect: the ref callbacks
   // below run before the first paint and need something to write, or every
   // element flashes at the canvas origin for a frame.
@@ -87,6 +103,9 @@ export default function SceneStage({
           if (!node) {
             nodes.current.delete(id);
             written.current.delete(id);
+            // A node that comes back (hidden, then shown) starts from where
+            // the element is then, not from where it first was.
+            placedAt.current.delete(id);
             return;
           }
           nodes.current.set(id, node);
@@ -308,7 +327,7 @@ export default function SceneStage({
         }}
       >
         {elements.map((el) => (
-          <ElementBox key={el.id} el={el} managed nodeRef={register(el.id)} />
+          <ElementBox key={el.id} el={el} managed placed={placedFor(el)} nodeRef={register(el.id)} />
         ))}
       </div>
     </div>

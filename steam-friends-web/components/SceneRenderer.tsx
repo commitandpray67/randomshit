@@ -174,6 +174,7 @@ export function ElementBox({
   editing = false,
   selected = false,
   managed = false,
+  placed,
   nodeRef,
   onPointerDown,
   children,
@@ -188,6 +189,16 @@ export function ElementBox({
    * re-render, which is what lets the two coexist on the same node.
    */
   managed?: boolean;
+  /**
+   * With `managed`: where the element was when this node was first rendered,
+   * written into the server-rendered HTML. Without it the page shows every
+   * element unsized at the canvas origin until the scripts load and the frame
+   * loop takes over — on a slow connection, seconds of emotes and images at
+   * their natural size piled up in the corner of the stream. The caller must
+   * pass the same values on every render, so React writes them once and never
+   * again, and never fights the frame loop for them.
+   */
+  placed?: { x: number; y: number; w: number; h: number; rot: number; op: number };
   nodeRef?: (node: HTMLElement | null) => void;
   onPointerDown?: (e: React.PointerEvent) => void;
   children?: React.ReactNode;
@@ -216,6 +227,11 @@ export function ElementBox({
     style.height = el.h;
     style.transform = `translate3d(${el.x}px, ${el.y}px, 0) rotate(${el.rotation}deg)`;
     style.opacity = el.hidden ? (editing ? 0.25 : 0) : el.opacity;
+  } else if (placed) {
+    style.width = `${placed.w.toFixed(2)}px`;
+    style.height = `${placed.h.toFixed(2)}px`;
+    style.transform = `translate3d(${placed.x.toFixed(2)}px, ${placed.y.toFixed(2)}px, 0) rotate(${placed.rot.toFixed(3)}deg)`;
+    style.opacity = placed.op.toFixed(3);
   }
 
   return (
